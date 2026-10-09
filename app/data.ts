@@ -107,12 +107,14 @@ export const dtiProducts = [
     badge: "B2C · IA Empática",
     desc: "Itinerarios vivos con un asistente de IA que adapta la experiencia en tiempo real según clima, horarios, eventualidades y estado de ánimo del viajero.",
     icon: "/images/destino-plus.svg",
+    href: "https://destinoplus.com/",
   },
   {
     name: "DestinosPass",
     badge: "Gamificación",
     desc: "Tarjeta digital de beneficios que transforma al visitante en protagonista mediante retos y puntos, brindando métricas clave a los gestores del destino.",
     icon: "/images/destinos-pass.svg",
+    href: "https://montevideopass.uy/es",
   },
   {
     name: "CRM Smart",

@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ChatFlow from "./ChatFlow";
 import EmojiAvatar from "./EmojiAvatar";
+import { lockScroll } from "../SmoothScroll";
 
 export default function ChatbotPuppet() {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,6 +13,10 @@ export default function ChatbotPuppet() {
   useEffect(() => {
     setIsMounted(true);
   }, []);
+
+  useEffect(() => {
+    lockScroll(isOpen);
+  }, [isOpen]);
 
   if (!isMounted) return null;
 
@@ -48,6 +53,7 @@ export default function ChatbotPuppet() {
             />
             <motion.div
               className="chatbot-panel"
+              data-lenis-prevent
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}

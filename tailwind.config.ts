@@ -26,8 +26,9 @@ const config: Config = {
         gold: "#C9A84C",
       },
       fontFamily: {
-        jakarta: ["Plus Jakarta Sans", "sans-serif"],
-        outfit: ["Outfit", "sans-serif"],
+        display: ["var(--font-display)", "sans-serif"],
+        serif: ["var(--font-serif)", "serif"],
+        body: ["var(--font-body)", "sans-serif"],
       },
       animation: {
         "grid-pulse": "gridPulse 8s ease-in-out infinite",

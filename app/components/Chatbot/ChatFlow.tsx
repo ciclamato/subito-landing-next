@@ -244,10 +244,7 @@ export default function ChatFlow({ isOpen }: ChatFlowProps) {
           className="chat-input" 
           placeholder="Escribe un mensaje..." 
           value={inputValue}
-          onChange={(e) => {
-            setInputValue(e.target.value);
-            setIsTyping(true);
-          }}
+          onChange={(e) => setInputValue(e.target.value)}
           onFocus={() => setIsInputFocused(true)}
           onBlur={() => setIsInputFocused(false)}
           onKeyDown={(e) => {

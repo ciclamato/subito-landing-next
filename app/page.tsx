@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { MotionConfig, motion, useScroll, useSpring } from "framer-motion";
 import Hero from "./sections/Hero";
 import Awards from "./sections/Awards";
 import About from "./sections/About";
@@ -9,45 +10,46 @@ import DtiProducts from "./sections/DtiProducts";
 import Projects from "./sections/Projects";
 import PortfolioVideos from "./sections/PortfolioVideos";
 import Footer from "./sections/Footer";
+import Navbar from "./components/Navbar";
+import SmoothScroll, { scrollToTarget } from "./components/SmoothScroll";
 import ChatbotPuppet from "./components/Chatbot/ChatbotPuppet";
 
 export default function Home() {
+  const [introDone, setIntroDone] = useState(false);
   const [showTopBtn, setShowTopBtn] = useState(false);
+  const onIntroDone = useCallback(() => setIntroDone(true), []);
+
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add("visible");
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
-    );
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
     const onScroll = () => setShowTopBtn(window.scrollY > 600);
-    window.addEventListener("scroll", onScroll);
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
-    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-
   return (
-    <main>
-      <Hero />
-      <About />
-      <Areas />
-      <DtiProducts />
-      <Projects />
-      <PortfolioVideos />
+    <MotionConfig reducedMotion="user">
+      <SmoothScroll />
+      <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden />
+      <Navbar visible={introDone} />
+
+      <main>
+        <Hero introDone={introDone} onIntroDone={onIntroDone} />
+        <About />
+        <Areas />
+        <DtiProducts />
+        <Projects />
+        <PortfolioVideos />
+        <Awards />
+      </main>
       <Footer />
+
+      <div className="grain" aria-hidden />
+
       <button
         type="button"
-        onClick={scrollToTop}
+        onClick={() => scrollToTarget(0)}
         className={`scroll-top-btn${showTopBtn ? " visible" : ""}`}
         aria-label="Volver arriba"
       >
@@ -68,6 +70,6 @@ export default function Home() {
         </svg>
       </a>
       <ChatbotPuppet />
-    </main>
+    </MotionConfig>
   );
 }
