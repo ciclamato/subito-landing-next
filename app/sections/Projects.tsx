@@ -103,7 +103,7 @@ export default function Projects() {
         <div className="section-head split">
           <div>
             <Reveal className="section-label">
-              <span>04</span> Portfolio
+              <span>05</span> Portfolio
             </Reveal>
             <KineticTitle className="section-title" text={"Proyectos que hablan\n*por sí solos*"} />
           </div>

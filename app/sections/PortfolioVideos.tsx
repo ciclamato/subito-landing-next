@@ -67,7 +67,7 @@ export default function PortfolioVideos() {
         <div className="section-head split">
           <div>
             <Reveal className="section-label">
-              <span>05</span> Ver en acción
+              <span>06</span> Ver en acción
             </Reveal>
             <KineticTitle className="section-title" text={"Portfolio\n*en video*"} />
           </div>

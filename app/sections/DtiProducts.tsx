@@ -15,7 +15,7 @@ export default function DtiProducts() {
         <div className="section-head split">
           <div>
             <Reveal className="section-label">
-              <span>03</span> Soluciones digitales
+              <span>04</span> Soluciones digitales
             </Reveal>
             <KineticTitle className="section-title" text={"Ecosistema para Destinos\n*Turísticos Inteligentes*"} />
           </div>

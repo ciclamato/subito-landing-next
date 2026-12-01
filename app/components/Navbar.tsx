@@ -7,10 +7,10 @@ import EmailLink from "./EmailLink";
 
 const links = [
   { id: "nosotros", label: "Estudio" },
+  { id: "premios", label: "Premios" },
   { id: "areas", label: "Áreas" },
   { id: "dti", label: "Soluciones" },
   { id: "proyectos", label: "Proyectos" },
-  { id: "premios", label: "Premios" },
 ];
 
 const EASE = [0.16, 1, 0.3, 1] as const;

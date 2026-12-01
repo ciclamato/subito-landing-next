@@ -28,10 +28,7 @@ function AreaCard({ area, index, total, progress }: AreaCardProps) {
     <div className="area-sticky">
       <motion.article className="area-card" style={{ scale, top: `calc(-6vh + ${index * 26}px)` }}>
         <div className="area-text">
-          <span className="area-index">
-            {String(index + 1).padStart(2, "0")}
-            <small>/{String(total).padStart(2, "0")}</small>
-          </span>
+          <span className="area-index">Área {String(index + 1).padStart(2, "0")}</span>
           <h3>{area.title}</h3>
           <p>{area.description}</p>
           <div className="area-tags">
@@ -60,7 +57,7 @@ export default function Areas() {
         <div className="section-head split">
           <div>
             <Reveal className="section-label">
-              <span>02</span> Áreas de trabajo
+              <span>03</span> Áreas de trabajo
             </Reveal>
             <KineticTitle className="section-title" text={"Cinco capacidades,\nuna *visión integrada*"} />
           </div>

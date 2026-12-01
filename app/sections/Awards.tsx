@@ -13,7 +13,7 @@ export default function Awards() {
         <div className="section-head split">
           <div>
             <Reveal className="section-label">
-              <span>06</span> Reconocimientos
+              <span>02</span> Reconocimientos
             </Reveal>
             <KineticTitle className="section-title" text={"Reconocimiento\n*internacional*"} />
           </div>
@@ -32,7 +32,6 @@ export default function Awards() {
         <ul className="awards-list">
           {awards.map((award, i) => (
             <Reveal as="li" key={award.name} className={`award-row ${award.status}`} delay={i * 0.04} y={16}>
-              <span className="award-row-index">{String(i + 1).padStart(2, "0")}</span>
               <span className="award-row-icon" aria-hidden>
                 {award.status === "won" ? "★" : "◆"}
               </span>
